@@ -1,6 +1,6 @@
 #ifndef SENECA_BARBARIAN_H
 #define SENECA_BARBARIAN_H
-
+#include "characterTp1.h"	
 static const int MAXNUMWEAPON = 2;
 
 namespace seneca {
@@ -18,9 +18,8 @@ namespace seneca {
 		Character* clone() const override;
 		void attack(Character* enemy) override;
 		void takeDamage(int dmg) override;
-
 	};
 }
 
-
+#include "barbarian.tpp"
 #endif

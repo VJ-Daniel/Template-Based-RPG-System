@@ -1,9 +1,11 @@
-#ifndef SENECA_ROUGE_H
-#define SENECA_ROUGE_H
+#ifndef SENECA_ROGUE_H
+#define SENECA_ROGUE_H
+#include "weapons.h"
+#include "characterTp1.h"
 
 namespace seneca {
 	template<typename T, typename FirstAbility_t, typename SecondAbility_t>
-	class Rouge : public CharacterTp1<T> {
+	class Rogue : public CharacterTp1<T> {
 		float m_baseDefense;
 		float m_baseAttack;
 		FirstAbility_t m_firstAbility;
@@ -11,7 +13,7 @@ namespace seneca {
 		seneca::Dagger m_weapon;
 
 	public:
-		Rouge(const char*, int healthMax, int baseAttack, int baseDefense);
+		Rogue(const char* name, int healthMax, int baseAttack, int baseDefense);
 		int getAttackAmnt() const override;
 		int getDefenseAmnt() const override;
 		Character* clone() const override;
@@ -19,5 +21,7 @@ namespace seneca {
 		void takeDamage(int dmg) override;
 	};
 }
+
+#include "rogue.tpp"
 #endif // !SENECA_ROUGE_H
 

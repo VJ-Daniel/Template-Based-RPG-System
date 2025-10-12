@@ -1,12 +1,14 @@
 #ifndef SENECA_TEAM_H
 #define SENECA_TEAM_H
+#include "character.h"
 
 static int const MAX_TEAM_MEMBER = 4;
 
 namespace seneca {
 	class Team {
-		Character* m_members{};
-		unsigned int teamCount;
+		std::string m_teamName;
+		Character** m_members{};
+		unsigned int m_teamCount;
 
 	public:
 		Team();
@@ -14,7 +16,7 @@ namespace seneca {
 
 		//Rule of Five
 		Team(const Team& src);
-		Team& operator=(Team& src);
+		Team& operator=(const Team& src);
 		Team(const Team&& src);
 		Team& operator=(Team&& src);
 		~Team();
@@ -22,7 +24,8 @@ namespace seneca {
 		void addMember(const Character* c);
 		void removeMember(const std::string& c);
 		Character* operator[](size_t idx);
-		void showMember() const;
+		void showMembers() const;
+
 	};
 }
 #endif // !SENECA_TEAM_H

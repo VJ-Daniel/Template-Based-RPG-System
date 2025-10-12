@@ -3,14 +3,17 @@
 
 namespace seneca {
 	class Guild {
-		Character* m_gMembers;
+		std::string m_gName;
+		Character** m_gMembers;
+		unsigned int m_gCount;
 
 	public:
 		Guild();
-
+		Guild(const char* name);
 		//RUle of Five
 		Guild(Guild& src);
-		Guild& operator=(Guild&& src);
+		Guild& operator=(const Guild& src);
+
 		Guild(Guild&& src);
 		Guild& operator=(Guild&& src);
 		~Guild();

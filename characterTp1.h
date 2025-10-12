@@ -2,7 +2,7 @@
 #define SENECA_CHARACTERTP1_H
 #include "character.h"
 namespace seneca {
-	template <typename T>
+	template <class T>
 	class CharacterTp1 : public Character {
 		T m_health;
 		int m_healthMax;
