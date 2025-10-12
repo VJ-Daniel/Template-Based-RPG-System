@@ -114,7 +114,6 @@ void Guild::removeMember(const std::string& name) {
 			temp[j++] = m_gMembers[i];
 		}
 	}
-
 	delete[] m_gMembers;
 	m_gMembers = temp;
 	--m_gCount;
