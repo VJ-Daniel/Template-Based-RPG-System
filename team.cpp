@@ -8,7 +8,7 @@ Team::Team() : m_teamName{}, m_members(nullptr), m_teamCount(0u) {
 	m_members = new Character * [MAX_TEAM_MEMBER] {};
 }
 
-Team::Team(const char* c): m_teamName(c), m_members(nullptr), m_teamCount(0){
+Team::Team(const char* c): m_teamName(c), m_members(nullptr), m_teamCount(0u){
 	m_members = new Character * [MAX_TEAM_MEMBER] {};
 }
 
@@ -30,6 +30,8 @@ Team::Team(const Team& src) {
 
 Team& Team::operator=(const Team& src) {
 	if (this != &src) {
+		for (int i = 0; i < m_teamCount; ++i)
+			delete m_members[i];
 		delete[] m_members;
 
 		m_teamCount = src.m_teamCount;
@@ -55,6 +57,8 @@ Team::Team(Team&& src) noexcept{
 
 Team& Team::operator=(Team&& src) noexcept{
 	if (this != &src) {
+		for (int i = 0; i < m_teamCount; ++i)
+			delete m_members[i];
 		delete[] m_members;
 
 		m_teamName = src.m_teamName;
@@ -83,12 +87,12 @@ void Team::addMember(const Character* c) {
 		}
 	}
 
-	if (!alreadyExists && m_teamCount < MAX_TEAM_MEMBER) {
+	if (!alreadyExists) {
 		Character** temp = new Character * [m_teamCount + 1];
 		for (unsigned i = 0; i < m_teamCount; i++) {
-			temp[i] = m_members[i]; // no need to clone again unless required
+			temp[i] = m_members[i]->clone();
 		}
-		temp[m_teamCount] = c->clone(); // deep copy new member
+		temp[m_teamCount] = c->clone(); 
 		delete[] m_members;
 		m_members = temp;
 		++m_teamCount;
@@ -119,7 +123,7 @@ void Team::removeMember(const std::string& c) {
 		}
 
 		delete m_members;
-		temp = m_members;
+		m_members = temp;
 		m_teamCount--;
 	}
 }
@@ -128,8 +132,17 @@ Character* Team::operator[](size_t idx) {
 }
 
 void Team::showMembers() const {
-	cout << "[Team] " << m_teamName << endl;
-	for (int i = 0; i < m_teamCount; i++) {
-		cout << m_members[i]->getName() << endl;
+
+	if (!m_teamName.empty() || m_members != nullptr || m_teamCount > 0) {
+		cout << "[Team] " << m_teamName << endl;
+		for (unsigned i = 0; i < m_teamCount; i++) {
+			cout << "    "
+				<< i + 1 << ": "
+				<< *m_members[i]
+				<< endl;
+		}
+	}
+	else {
+		cout << "No team." << endl;
 	}
 }

@@ -2,7 +2,7 @@
 #define SENECA_TEAM_H
 #include "character.h"
 
-static int const MAX_TEAM_MEMBER = 4;
+static int const MAX_TEAM_MEMBER = 5;
 
 namespace seneca {
 	class Team {

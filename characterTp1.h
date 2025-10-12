@@ -4,11 +4,11 @@
 
 namespace seneca {
 	template <class T>
-	class CharacterTp1 : public Character {
-		T m_health{};
-		int m_healthMax{};
+	class CharacterTpl : public Character {
+		T m_health;
+		int m_healthMax;
 	public:
-		CharacterTp1(const char* name, int maxHealth);
+		CharacterTpl(const char* name, int maxHealth);
 		void takeDamage(int dmg) override;
 		int getHealth() const override;
 		int getHealthMax() const override;
@@ -17,51 +17,50 @@ namespace seneca {
 	};
 
 	template <class T>
-	CharacterTp1<T>::CharacterTp1(const char* name, int maxHealth)
-		: Character(name)
+	CharacterTpl<T>::CharacterTpl(const char* name, int maxHealth)
+		: Character(name), m_healthMax(maxHealth)
 	{
-		if constexpr (std::is_arithmetic_v<T>) {
-			m_health = static_cast<T>(maxHealth);
-			m_healthMax = static_cast<T>(maxHealth);
-		}
-		else {
-			m_health = T{};
-			m_healthMax = T{};
-		}
+		m_health = maxHealth;
 	}
 
 	template <class T>
-	void CharacterTp1<T>::takeDamage(int dmg) {
+	void CharacterTpl<T>::takeDamage(int dmg) {
 		std::string currentName = getName();
 		if (this->isAlive()) {
 			m_health -= dmg;
 
+			if (m_health < 0)
+				m_health = 0;
+
 			if (!this->isAlive()) {
-				std::cout << currentName << "has been defeated!" << std::endl;
+				std::cout << "    " << currentName << " has been defeated!" << std::endl;
 			}
 			else {
-				std::cout << currentName << "took" << dmg << ", " << m_health << "health remaining" << std::endl;
+				std::cout << "    " << currentName
+					<< " took " << dmg
+					<< " damage, " << m_health
+					<< " health remaining." << std::endl;
 			}
 		}
 	}
 
 	template <class T>
-	int CharacterTp1<T>::getHealth() const {
+	int CharacterTpl<T>::getHealth() const {
 		return static_cast<int>(m_health);
 	}
 
 	template <class T>
-	int CharacterTp1<T>::getHealthMax() const {
+	int CharacterTpl<T>::getHealthMax() const {
 		return m_healthMax;
 	}
 
 	template <class T>
-	void CharacterTp1<T>::setHealth(int health) {
+	void CharacterTpl<T>::setHealth(int health) {
 		m_health = health;
 	}
 
 	template <class T>
-	void CharacterTp1<T>::setHealthMax(int health) {
+	void CharacterTpl<T>::setHealthMax(int health) {
 		m_health = health;
 		m_healthMax = health;
 	}

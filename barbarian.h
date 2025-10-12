@@ -11,7 +11,7 @@ static const int MAXNUMWEAPON = 2;
 namespace seneca {
 
 	template<class T, class Ability_t, class Weapon_t>
-	class Barbarian : public CharacterTp1<T> {
+	class Barbarian : public CharacterTpl<T> {
 		int m_baseDefense;
 		int m_baseAttack;
 		Ability_t m_ability;
@@ -30,7 +30,7 @@ namespace seneca {
 	Barbarian<T, Ability_t, Weapon_t>::Barbarian(
 		const char* name, int healthMax, int baseAttack, int baseDefense,
 		Weapon_t primaryWeapon, Weapon_t secondaryWeapon)
-		: CharacterTp1<T>(name, healthMax),
+		: CharacterTpl<T>(name, healthMax),
 		m_baseAttack(baseAttack),
 		m_baseDefense(baseDefense)
 	{
@@ -40,8 +40,9 @@ namespace seneca {
 
 	template <class T, class Ability_t, class Weapon_t>
 	int Barbarian<T, Ability_t, Weapon_t>::getAttackAmnt() const {
-		double weaponDmg = m_weapon[0].m_damage + m_weapon[1].m_damage;
-		return m_baseAttack + weaponDmg;
+		double weaponDmg1 = m_weapon[0].m_damage / 2;
+		double weaponDmg2 = m_weapon[1].m_damage / 2;
+		return m_baseAttack + weaponDmg1 + weaponDmg2;
 	}
 
 	template <class T, class Ability_t, class Weapon_t>
@@ -57,7 +58,7 @@ namespace seneca {
 	template <class T, class Ability_t, class Weapon_t>
 	void Barbarian<T, Ability_t, Weapon_t>::attack(Character* enemy) {
 		std::string name = Character::getName();
-		std::cout << name << "is attacking" << enemy->getName() << "." << std::endl;
+		std::cout << name << " is attacking " << enemy->getName() << "." << std::endl;
 
 		m_ability.useAbility(this);
 		int dmg = getAttackAmnt();
@@ -66,7 +67,7 @@ namespace seneca {
 		m_ability.transformDamageDealt(dmg);
 		finalDmg = dmg;
 
-		std::cout << "Barbarian deals" << dmg << "melee damage!" << std::endl;
+		std::cout << "    Barbarian deals " << finalDmg << " melee damage!" << std::endl;
 		enemy->takeDamage(dmg);
 	}
 
@@ -74,18 +75,17 @@ namespace seneca {
 	void Barbarian<T, Ability_t, Weapon_t>::takeDamage(int dmg) {
 		std::string name = Character::getName();
 		int def = getDefenseAmnt();
-		int block = dmg - def;
 
-		if (block != 0) {
-			int finalDef = 0;
-			m_ability.transformDamageReceived(block);
-			finalDef = block;
+		int blockedDmg = dmg - def;
+		if (blockedDmg < 0) blockedDmg = 0;
 
-			std::cout << name << "is attacked for" << dmg << "damage!" << std::endl;
-			std::cout << '\t' << "Barbarian has a defense of" << block << std::endl;
+		std::cout << name << " is attacked for " << dmg << " damage." << std::endl;
+		std::cout << "    Barbarian has a defense of " << def
+			<< ". Reducing damage received." << std::endl;
 
-			CharacterTp1<T>::takeDamage(finalDef);
-		}
+		m_ability.transformDamageReceived(blockedDmg);
+
+		CharacterTpl<T>::takeDamage(blockedDmg);
 	}
 } 
 

@@ -6,7 +6,7 @@
 
 namespace seneca {
 	template<class T, class FirstAbility_t, class SecondAbility_t>
-	class Rogue : public CharacterTp1<T> {
+	class Rogue : public CharacterTpl<T> {
 		float m_baseDefense;
 		float m_baseAttack;
 		FirstAbility_t m_firstAbility;
@@ -24,7 +24,7 @@ namespace seneca {
 
 	template<class T, class FirstAbility_t, class SecondAbility_t>
 	Rogue<T, FirstAbility_t, SecondAbility_t>::Rogue(const char* name, int healthMax, int baseAttack, int baseDefense) :
-		CharacterTp1<T>(name, healthMax),
+		CharacterTpl<T>(name, healthMax),
 		m_baseAttack(baseAttack),
 		m_baseDefense(baseDefense)
 	{
@@ -33,7 +33,7 @@ namespace seneca {
 	template<class T, class FirstAbility_t, class SecondAbility_t>
 	int Rogue<T, FirstAbility_t, SecondAbility_t>::getAttackAmnt() const {
 		double weaponDmg = m_weapon * 2;
-		return m_baseAttack + (weaponDmg);
+		return m_baseAttack + weaponDmg;
 	}
 
 	template<class T, class FirstAbility_t, class SecondAbility_t>
@@ -56,10 +56,13 @@ namespace seneca {
 
 		int dmg = getAttackAmnt();
 
+		int finalDmg = 0;
 		m_firstAbility.transformDamageDealt(dmg);
 		m_secondAbility.transformDamageDealt(dmg);
 
-		std::cout << "Rogue deals " << dmg << " melee damage!" << std::endl;
+		finalDmg = dmg;
+
+		std::cout << "    Rogue deals " << finalDmg << " melee damage!" << std::endl;
 
 		enemy->takeDamage(dmg);
 	}
@@ -67,18 +70,18 @@ namespace seneca {
 	template<class T, class FirstAbility_t, class SecondAbility_t>
 	void Rogue<T, FirstAbility_t, SecondAbility_t>::takeDamage(int dmg) {
 		std::string name = Character::getName();
-		int initialDef = getDefenseAmnt();
-		int block = dmg - initialDef;
+		int def = getDefenseAmnt();
 
-		if (block != 0) {
-			m_firstAbility.transformDamageReceived(block);
-			m_secondAbility.transformDamageReceived(block);
-			std::cout << name << " is attacked for " << dmg << "damage." << std::endl;
-			std::cout << "\t" << "Rogue has a defense of " << block << ". Reducing damage received." << std::endl;
+		int blockedDmg = dmg - def;
+		if (blockedDmg < 0) blockedDmg = 0;
 
-			CharacterTp1<T>::takeDamage(block);
-		}
+		std::cout << name << " is attacked for " << dmg << " damage." << std::endl;
+		std::cout << "    Rogue has a defense of " << def << ". Reducing damage received." << std::endl;
 
+		m_firstAbility.transformDamageReceived(blockedDmg);
+		m_secondAbility.transformDamageReceived(blockedDmg);
+
+		CharacterTpl<T>::takeDamage(blockedDmg);
 	}
 
 }

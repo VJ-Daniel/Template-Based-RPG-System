@@ -10,7 +10,7 @@
 
 namespace seneca {
 	template <class Weapon_t>
-	class Archer : public CharacterTp1<seneca::SuperHealth> {
+	class Archer : public CharacterTpl<seneca::SuperHealth> {
 		float m_baseDefense;
 		float m_baseAttack;
 		Weapon_t m_weapon;
@@ -27,7 +27,7 @@ namespace seneca {
 
 	template<class Weapon_t>
 	Archer<Weapon_t>::Archer(const char* name, int healthMax, int baseAttack, int baseDefense, Weapon_t weapon) :
-		CharacterTp1<seneca::SuperHealth>(name, healthMax),
+		CharacterTpl<seneca::SuperHealth>(name, healthMax),
 		m_baseAttack(baseAttack),
 		m_baseDefense(baseDefense),
 		m_weapon(weapon) {
@@ -53,22 +53,25 @@ namespace seneca {
 		std::string name = Character::getName();
 		std::cout << name << " is attacking " << enemy->getName() << "." << std::endl;
 
-		double dmg = getAttackAmnt();;
+		int dmg = getAttackAmnt();
 
-		std::cout << "Archer deals" << dmg << "melee damage!" << std::endl;
+		std::cout << "    Archer deals " << dmg << " ranged damage!" << std::endl;
 		enemy->takeDamage(dmg);
 	}
 
 	template <class Weapon_t>
 	void Archer<Weapon_t>::takeDamage(int dmg) {
 		std::string name = Character::getName();
-		double def = getDefenseAmnt();
-		double block = dmg - def;
-		if (block != 0) {
-			std::cout << name << "is attacked for" << dmg << "damage!" << std::endl;
-			std::cout << '\t' << "Archer has a defense of" << block << ". Reducing damage received." << std::endl;
-			CharacterTp1<seneca::SuperHealth>::takeDamage(block);
-		}
+		int def = getDefenseAmnt();
+
+		int blockedDmg = dmg - def;
+		if (blockedDmg < 0) blockedDmg = 0;
+
+		std::cout << name << " is attacked for " << dmg << " damage." << std::endl;
+		std::cout << "    Archer has a defense of " << def
+			<< ". Reducing damage received." << std::endl;
+
+		CharacterTpl<seneca::SuperHealth>::takeDamage(static_cast<int>(blockedDmg));
 	}
 }
 
