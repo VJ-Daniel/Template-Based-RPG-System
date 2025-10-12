@@ -60,11 +60,14 @@ Guild& Guild::operator=(Guild&& src) {
 		m_gName = src.m_gName;
 		m_gMembers = src.m_gMembers;
 
+		src.m_gName = '\0';
+		src.m_gCount = 0;
 		src.m_gMembers = nullptr;
 
 		return *this;
 	}
 }
+
 Guild::~Guild() {
 	delete[] m_gMembers;
 }
@@ -90,8 +93,6 @@ void Guild::addMember(Character* c) {
 		m_gCount++;
 	}
 }
-
-
 
 void Guild::removeMember(const std::string& name) {
 	int index = -1;
@@ -140,7 +141,6 @@ void Guild::removeMember(const std::string& name) {
 //	delete[] old; // only delete the array, not the Characters
 //	m_gCount--;
 //}
-
 
 Character* Guild::operator[](size_t idx) const {
 	return m_gCount > 0u && idx < m_gCount ? m_gMembers[idx] : NULL;

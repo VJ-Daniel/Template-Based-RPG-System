@@ -5,8 +5,8 @@
 namespace seneca {
 	template <class T>
 	class CharacterTp1 : public Character {
-		T m_health;
-		int m_healthMax;
+		T m_health{};
+		int m_healthMax{};
 	public:
 		CharacterTp1(const char* name, int maxHealth);
 		void takeDamage(int dmg) override;
@@ -14,22 +14,29 @@ namespace seneca {
 		int getHealthMax() const override;
 		void setHealth(int health) override;
 		void setHealthMax(int health) override;
-	}; 
+	};
 
 	template <class T>
 	CharacterTp1<T>::CharacterTp1(const char* name, int maxHealth)
 		: Character(name)
 	{
-		setHealthMax(maxHealth);
+		if constexpr (std::is_arithmetic_v<T>) {
+			m_health = static_cast<T>(maxHealth);
+			m_healthMax = static_cast<T>(maxHealth);
+		}
+		else {
+			m_health = T{};
+			m_healthMax = T{};
+		}
 	}
 
 	template <class T>
 	void CharacterTp1<T>::takeDamage(int dmg) {
 		std::string currentName = getName();
-		if (m_health > 0) {
+		if (this->isAlive()) {
 			m_health -= dmg;
 
-			if (m_health <= 0) {
+			if (!this->isAlive()) {
 				std::cout << currentName << "has been defeated!" << std::endl;
 			}
 			else {
@@ -38,7 +45,7 @@ namespace seneca {
 		}
 	}
 
-	template <class T >
+	template <class T>
 	int CharacterTp1<T>::getHealth() const {
 		return static_cast<int>(m_health);
 	}

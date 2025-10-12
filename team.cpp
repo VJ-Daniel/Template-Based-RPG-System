@@ -4,11 +4,12 @@
 using namespace std;
 using namespace seneca;
 
-Team::Team() : m_teamName(nullptr), m_members(nullptr), m_teamCount(0u) {
+Team::Team() : m_teamName{}, m_members(nullptr), m_teamCount(0u) {
+	m_members = new Character * [MAX_TEAM_MEMBER] {};
 }
 
-Team::Team(const char* c){
-	m_teamName = c;
+Team::Team(const char* c): m_teamName(c), m_members(nullptr), m_teamCount(0){
+	m_members = new Character * [MAX_TEAM_MEMBER] {};
 }
 
 Team::Team(const Team& src) {
@@ -48,17 +49,20 @@ Team& Team::operator=(const Team& src) {
 	return *this;
 }
 
-Team::Team(const Team&& src) {
+Team::Team(Team&& src) noexcept{
 	*this = move(src);
 }
 
-Team& Team::operator=(Team&& src) {
+Team& Team::operator=(Team&& src) noexcept{
 	if (this != &src) {
 		delete[] m_members;
 
 		m_teamName = src.m_teamName;
 		m_teamCount = src.m_teamCount;
 		m_members = src.m_members;
+
+		src.m_teamCount = 0u;
+		src.m_teamName = '\0';
 		src.m_members = nullptr;
 	}
 	return *this;
@@ -71,27 +75,26 @@ Team::~Team() {
 }
 
 void Team::addMember(const Character* c) {
-	bool noMember = false;
-	for (int i = 0; i < m_teamCount; i++) {
+	bool alreadyExists = false;
+	for (unsigned i = 0; i < m_teamCount; i++) {
 		if (m_members[i]->getName() == c->getName()) {
-			noMember = true;
+			alreadyExists = true;
 			break;
 		}
 	}
 
-	if (noMember) {
-		Character** temp = new Character*[m_teamCount + 1];
-
-		for (int i = 0; i < m_teamCount; i++) {
-			temp[i] = m_members[i]->clone();
+	if (!alreadyExists && m_teamCount < MAX_TEAM_MEMBER) {
+		Character** temp = new Character * [m_teamCount + 1];
+		for (unsigned i = 0; i < m_teamCount; i++) {
+			temp[i] = m_members[i]; // no need to clone again unless required
 		}
-
-		temp[m_teamCount] = c->clone();
+		temp[m_teamCount] = c->clone(); // deep copy new member
 		delete[] m_members;
 		m_members = temp;
-		m_teamCount++;
+		++m_teamCount;
 	}
 }
+
 void Team::removeMember(const std::string& c) {
 	bool found = false;
 	int whoIndex;
@@ -123,6 +126,7 @@ void Team::removeMember(const std::string& c) {
 Character* Team::operator[](size_t idx) {
 	return m_teamCount > 0u && idx < m_teamCount ? m_members[idx] : NULL;
 }
+
 void Team::showMembers() const {
 	cout << "[Team] " << m_teamName << endl;
 	for (int i = 0; i < m_teamCount; i++) {

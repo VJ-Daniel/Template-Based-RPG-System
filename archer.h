@@ -22,6 +22,7 @@ namespace seneca {
 		Character* clone() const override;
 		void attack(Character* enemy) override;
 		void takeDamage(int dmg);
+
 	}; 
 
 	template<class Weapon_t>
@@ -66,7 +67,7 @@ namespace seneca {
 		if (block != 0) {
 			std::cout << name << "is attacked for" << dmg << "damage!" << std::endl;
 			std::cout << '\t' << "Archer has a defense of" << block << ". Reducing damage received." << std::endl;
-			this->takeDamage(block);
+			CharacterTp1<seneca::SuperHealth>::takeDamage(block);
 		}
 	}
 }

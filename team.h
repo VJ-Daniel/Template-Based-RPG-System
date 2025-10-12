@@ -17,8 +17,8 @@ namespace seneca {
 		//Rule of Five
 		Team(const Team& src);
 		Team& operator=(const Team& src);
-		Team(const Team&& src);
-		Team& operator=(Team&& src);
+		Team(Team&& src) noexcept;
+		Team& operator=(Team&& src) noexcept;
 		~Team();
 
 		void addMember(const Character* c);
