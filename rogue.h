@@ -1,14 +1,27 @@
+/*
+Citation and Sources...
+Assignment 2
+Module: Rogue
+Filename: rogue.h
+Author: VJ Daniel Uy
+Date: 10/12/2025
+-----------------------------------------------------------
+I declare that this submission is the result of my
+own work and I only copied the code that my professor provided to complete my assignments.
+This submitted piece of work has not been shared with any other student or 3rd party content provider.
+-----------------------------------------------------------
+*/
 #ifndef SENECA_ROGUE_H
 #define SENECA_ROGUE_H
 #include <iostream>
 #include "weapons.h"
-#include "characterTp1.h"
+#include "characterTpl.h"
 
 namespace seneca {
 	template<class T, class FirstAbility_t, class SecondAbility_t>
 	class Rogue : public CharacterTpl<T> {
-		float m_baseDefense;
 		float m_baseAttack;
+		float m_baseDefense;
 		FirstAbility_t m_firstAbility;
 		SecondAbility_t m_secondAbility;
 		seneca::Dagger m_weapon;

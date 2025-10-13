@@ -1,7 +1,20 @@
+/*
+Citation and Sources...
+Assignment 2
+Module: Barbarian
+Filename: barbarian.h
+Author: VJ Daniel Uy
+Date: 10/12/2025
+-----------------------------------------------------------
+I declare that this submission is the result of my
+own work and I only copied the code that my professor provided to complete my assignments.
+This submitted piece of work has not been shared with any other student or 3rd party content provider.
+-----------------------------------------------------------
+*/
 #ifndef SENECA_BARBARIAN_H
 #define SENECA_BARBARIAN_H
 
-#include "characterTp1.h"	
+#include "characterTpl.h"	
 #include "character.h"
 #include "abilities.h"
 #include <iostream>
@@ -12,8 +25,8 @@ namespace seneca {
 
 	template<class T, class Ability_t, class Weapon_t>
 	class Barbarian : public CharacterTpl<T> {
-		int m_baseDefense;
 		int m_baseAttack;
+		int m_baseDefense;
 		Ability_t m_ability;
 		Weapon_t m_weapon[MAXNUMWEAPON];
 

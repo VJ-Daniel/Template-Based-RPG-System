@@ -1,3 +1,16 @@
+/*
+Citation and Sources...
+Assignment 2
+Module: Guild
+Filename: guild.cpp
+Author: VJ Daniel Uy
+Date: 10/12/2025
+-----------------------------------------------------------
+I declare that this submission is the result of my
+own work and I only copied the code that my professor provided to complete my assignments.
+This submitted piece of work has not been shared with any other student or 3rd party content provider.
+-----------------------------------------------------------
+*/
 #include <string>
 #include "character.h"
 #include "guild.h"
@@ -18,9 +31,9 @@ Guild::Guild(Guild& src) {
 	m_gName = src.m_gName;
 
 	if (src.m_gMembers != nullptr) {
-		m_gMembers = new Character*[m_gCount];
+		m_gMembers = new Character * [m_gCount];
 
-		for (int i = 0; i < m_gCount; i++) {
+		for (unsigned int i = 0; i < m_gCount; i++) {
 			m_gMembers[i] = src.m_gMembers[i];
 		}
 	}
@@ -38,7 +51,7 @@ Guild& Guild::operator=(const Guild& src) {
 
 		if (src.m_gMembers != nullptr) {
 			m_gMembers = new Character * [m_gCount];
-			for (int i = 0; i < m_gCount; i++) {
+			for (unsigned int i = 0; i < m_gCount; i++) {
 				m_gMembers[i] = src.m_gMembers[i];
 			}
 		}
@@ -50,11 +63,17 @@ Guild& Guild::operator=(const Guild& src) {
 	return *this;
 }
 
-Guild::Guild(Guild&& src) noexcept {
-	*this = move(src);
+Guild::Guild(Guild&& src) noexcept
+	: m_gName(src.m_gName),
+	m_gMembers(src.m_gMembers),
+	m_gCount(src.m_gCount)
+{
+	src.m_gName.clear();
+	src.m_gMembers = nullptr;
+	src.m_gCount = 0;
 }
 
-Guild& Guild::operator=(Guild&& src) noexcept{
+Guild& Guild::operator=(Guild&& src) noexcept {
 	if (this != &src) {
 		delete[] m_gMembers;
 
@@ -66,8 +85,8 @@ Guild& Guild::operator=(Guild&& src) noexcept{
 		src.m_gCount = 0;
 		src.m_gMembers = nullptr;
 
-		return *this;
 	}
+	return *this;
 }
 
 Guild::~Guild() {
@@ -76,51 +95,64 @@ Guild::~Guild() {
 
 void Guild::addMember(Character* c) {
 	bool alreadyExists = false;
-	for (int i = 0; i < m_gCount; i++) {
-		if (m_gMembers[i]->getName() == c->getName()) {
+	for (unsigned int i = 0; i < m_gCount; i++) {
+		if (m_gMembers[i] == c) { 
 			alreadyExists = true;
+			break;
 		}
 	}
 
 	if (!alreadyExists) {
-		Character** temp = new Character* [m_gCount + 1];
-		c->setHealthMax(c->getHealthMax() + 300);  
-		c->setHealth(c->getHealthMax()); 
-		for (int i = 0; i < m_gCount; i++) {
+		Character** temp = new Character * [m_gCount + 1];
+
+		for (unsigned int i = 0; i < m_gCount; i++) {
 			temp[i] = m_gMembers[i];
 		}
+		c->setHealthMax(c->getHealthMax() + 300);
+		c->setHealth(c->getHealthMax());
 
-		temp[m_gCount] = c->clone();
+		temp[m_gCount] = c;
 		delete[] m_gMembers;
 		m_gMembers = temp;
 		++m_gCount;
 	}
 }
 
+
 void Guild::removeMember(const std::string& name) {
-	int index = -1;
+	bool found = false;
+	unsigned int whoIndex;
+
 	for (unsigned int i = 0; i < m_gCount; ++i) {
 		if (m_gMembers[i]->getName() == name) {
-			index = i;
+			found = true;
+			whoIndex = i;
 			break;
 		}
 	}
 
-	if (index == -1) return;
+	if (found) {
 
-	Character** temp = new Character * [m_gCount - 1];
-	for (unsigned int i = 0, j = 0; i < m_gCount; ++i) {
-		if (i != index) {
-			temp[j++] = m_gMembers[i];
+		Character* original = m_gMembers[whoIndex];
+		original->setHealthMax(original->getHealthMax() - 300);
+		if (original->getHealth() > original->getHealthMax())
+			original->setHealth(original->getHealthMax());
+
+		Character** temp = new Character * [m_gCount - 1];
+		for (unsigned int i = 0, j = 0; i < m_gCount; ++i) {
+			if (i != whoIndex) {
+				temp[j++] = m_gMembers[i];
+			}
 		}
+
+		delete[] m_gMembers;
+		m_gMembers = temp;
+		--m_gCount;
 	}
-	delete[] m_gMembers;
-	m_gMembers = temp;
-	--m_gCount;
 }
 
 
-Character* Guild::operator[](size_t idx) const {
+seneca::Character* Guild::operator[](size_t idx) const {
 	return m_gCount > 0u && idx < m_gCount ? m_gMembers[idx] : NULL;
 }
 
@@ -135,7 +167,7 @@ void Guild::showMembers() const {
 		}
 	}
 	else {
-		cout << "No Guild." << endl;
+		cout << "No guild." << endl;
 	}
-	
+
 }

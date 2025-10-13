@@ -1,3 +1,16 @@
+/*
+Citation and Sources...
+Assignment 2
+Module: Archer
+Filename: archer.h
+Author: VJ Daniel Uy
+Date: 10/12/2025
+-----------------------------------------------------------
+I declare that this submission is the result of my
+own work and I only copied the code that my professor provided to complete my assignments.
+This submitted piece of work has not been shared with any other student or 3rd party content provider.
+-----------------------------------------------------------
+*/
 #ifndef SENECA_ARCHER_H
 #define SENECA_ARCHER_H
 #include <iostream>
@@ -6,13 +19,13 @@
 #include "weapons.h"
 #include "health.h"
 
-#include "characterTp1.h"
+#include "characterTpl.h"
 
 namespace seneca {
 	template <class Weapon_t>
 	class Archer : public CharacterTpl<seneca::SuperHealth> {
-		float m_baseDefense;
 		float m_baseAttack;
+		float m_baseDefense;
 		Weapon_t m_weapon;
 
 	public:
